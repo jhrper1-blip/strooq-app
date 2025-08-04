@@ -1,0 +1,31 @@
+# Runs FastAPI backend and Vite frontend together
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+
+[[ports]]
+localPort = 8000
+externalPort = 8000
+name = "FastAPI Backend"
+secure = true
+
+[[ports]]
+localPort = 5173
+externalPort = 5173
+name = "Vite Frontend"
+secure = true
+
+[workflows]
+
+[[workflows.workflow]]
+name = "Run App"
+mode = "parallel"
+author = "system"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "bash start.sh"
+waitForPort = 5173
